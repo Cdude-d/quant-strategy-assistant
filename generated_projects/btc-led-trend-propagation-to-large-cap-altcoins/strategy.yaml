@@ -1,0 +1,64 @@
+name: BTC-Led Trend Propagation to Large-Cap Altcoins
+universe:
+  asset_class: crypto
+  symbols:
+  - BTC/USDT
+  - SOL/USDT
+  venue: BinanceUS
+  data_source: other
+  frequency: 5m
+  history_bars: 10000
+signal:
+  strategy_type: trend_following
+  hypothesis: 'Bitcoin functions as a dominant price-discovery asset in crypto markets
+    due to its liquidity,
+
+    market capitalization, and informational prominence. Large-cap altcoins such as
+    Solana
+
+    exhibit delayed or amplified trend-following behavior in response to sustained
+    BTC
+
+    directional moves. Conditioning altcoin exposure on BTC trend regimes can improve
+
+    risk-adjusted returns relative to unconditioned trend following.'
+  features:
+  - btc_trend_signal
+  - btc_realized_vol
+  - altcoin_returns
+  - rolling_correlation
+  - trend_strength
+  entry_rule: 'Enter long SOL when BTC exhibits a confirmed upward trend
+
+    (e.g., positive moving average slope or breakout above recent range)
+
+    and BTC realized volatility is below a specified threshold.
+
+    Enter short SOL when BTC exhibits a confirmed downward trend
+
+    under analogous conditions.'
+  exit_rule: 'Exit positions when BTC trend signal reverses, volatility exceeds
+
+    a risk threshold, or after a fixed holding period to limit regime drift.'
+  position_sizing: 'Position size in SOL is scaled based on BTC trend strength and
+    inverse
+
+    realized volatility, with caps on gross exposure to prevent concentration
+
+    risk during high-volatility regimes.'
+  target: signal_only
+risk:
+  gross_leverage: 1.0
+  max_gross_leverage: 2.0
+  max_drawdown_stop: 0.2
+  vol_target_annual: null
+  position_cap_per_symbol: 0.6
+costs:
+  fee_bps: 4.0
+  slippage_bps: 2.0
+backtest:
+  train_fraction: 0.7
+  walk_forward: true
+  embargo_bars: 0
+  min_trades: 20
+notes: []
