@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.env
+generated_projects/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
